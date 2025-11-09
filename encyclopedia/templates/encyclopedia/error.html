@@ -1,0 +1,28 @@
+{% extends 'encyclopedia/layout.html' %}
+
+{% block title %}
+    {{message}}
+{% endblock %}
+
+{% block body %}
+
+    <div class="center">
+    <h1 style="margin-top: 40px;">
+        The page you are looking for does not exist.<br>
+        Maybe you want to add this page?
+    </h1><br>
+    <table>
+        <thead>
+            <tr>
+                <a href="{% url 'encyclopedia:index' %}"><button>Go to home page</button></a>
+            </tr>
+            <tr>
+                <a style="margin-left: 80px;" href="{% url 'encyclopedia:add_page' %}"><button>Add your own page</button></a>
+            </tr>
+        </thead>
+    </table>
+    </div>
+    
+    
+
+{% endblock %}

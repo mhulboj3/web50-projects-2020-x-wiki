@@ -1,0 +1,27 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    Search results
+{% endblock %}
+
+{% block body %}
+    <h1 class="home">Search results for "{{ query }}"</h1>
+
+    {% if matches %}
+
+    <div class="l1">
+        <ul>
+            {% for entry in matches %}
+                <li>
+                    <a href="{% url 'encyclopedia:entry' title=entry %}">
+                        {{ entry }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No results found.</p>
+    {% endif %}
+    </div>
+        
+{% endblock %}

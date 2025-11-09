@@ -1,0 +1,23 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    Encyclopedia
+{% endblock %}
+
+{% block body %}
+    <div class="home">
+    <h1>All Pages</h1>
+    Discover the wealth of information we have compiled. Every page is a step towards expanding your understanding.
+    </div>
+    
+    <div class="l1">
+    <ul>
+        {% for entry in entries %}
+            <li><a href="{% url 'encyclopedia:entry' title=entry %}">{{entry}}</a></li>
+        {% endfor %}
+    </ul>
+    </div>
+    
+    
+
+{% endblock %}
